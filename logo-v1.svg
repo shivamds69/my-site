@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 80" role="img" aria-label="Sentinel Ops Advisory">
+  <title>Sentinel Ops Advisory — Logo V1</title>
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;800&family=IBM+Plex+Mono:wght@400&display=swap');
+    </style>
+  </defs>
+
+  <!-- ── MARK: Geometric Eye ── -->
+  <!-- Outer eye outline: two cubic bezier arcs forming pointed lens shape -->
+  <path d="M 4,40 C 16,14 64,14 76,40 C 64,66 16,66 4,40 Z"
+        fill="none" stroke="#00b8ff" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Iris ring -->
+  <circle cx="40" cy="40" r="12.5" fill="none" stroke="#00b8ff" stroke-width="2"/>
+  <!-- Pupil -->
+  <circle cx="40" cy="40" r="5" fill="#00b8ff"/>
+  <!-- Top accent tick -->
+  <line x1="40" y1="14" x2="40" y2="20" stroke="#00b8ff" stroke-width="1.5"/>
+  <!-- Bottom accent tick -->
+  <line x1="40" y1="60" x2="40" y2="66" stroke="#00b8ff" stroke-width="1.5"/>
+
+  <!-- ── DIVIDER ── -->
+  <line x1="90" y1="14" x2="90" y2="66" stroke="currentColor" stroke-width="0.75" opacity="0.25"/>
+
+  <!-- ── WORDMARK ── -->
+  <!-- Primary: SENTINEL OPS -->
+  <text
+    x="102" y="47"
+    font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif"
+    font-weight="800"
+    font-size="33"
+    letter-spacing="2.5"
+    fill="currentColor">SENTINEL OPS</text>
+
+  <!-- Sub: ADVISORY in mono/accent -->
+  <text
+    x="103" y="64"
+    font-family="'IBM Plex Mono', 'Courier New', monospace"
+    font-weight="400"
+    font-size="9"
+    letter-spacing="5.5"
+    fill="#00b8ff">ADVISORY</text>
+</svg>

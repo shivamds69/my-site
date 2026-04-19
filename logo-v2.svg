@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 88" role="img" aria-label="Sentinel Ops Advisory">
+  <title>Sentinel Ops Advisory — Logo V2</title>
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;800&family=IBM+Plex+Mono:wght@400&display=swap');
+    </style>
+  </defs>
+
+  <!-- ── CORNER BRACKET: top-left accent ── -->
+  <path d="M 6,6 L 6,20 M 6,6 L 18,6"
+        stroke="#00b8ff" stroke-width="2.5" stroke-linecap="square" fill="none"/>
+
+  <!-- ── PRIMARY WORDMARK: SENTINEL ── -->
+  <text
+    x="6" y="62"
+    font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif"
+    font-weight="800"
+    font-size="60"
+    letter-spacing="-0.5"
+    fill="currentColor">SENTINEL</text>
+
+  <!-- ── ACCENT BAR ── -->
+  <rect x="6" y="68" width="52" height="2.5" fill="#00b8ff"/>
+
+  <!-- ── SUB WORDMARK: OPS ADVISORY ── -->
+  <text
+    x="64" y="82"
+    font-family="'IBM Plex Mono', 'Courier New', monospace"
+    font-weight="400"
+    font-size="11.5"
+    letter-spacing="4.5"
+    fill="#00b8ff">OPS ADVISORY</text>
+</svg>
