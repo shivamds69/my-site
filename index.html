@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel Ops Advisory — IT Advisory & Cyber Security</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #070c18;
+            --bg-secondary: #0c1525;
+            --bg-card: #101d30;
+            --bg-card-hover: #152238;
+            --accent: #00b8ff;
+            --accent-dim: rgba(0, 184, 255, 0.12);
+            --text-primary: #e8edf5;
+            --text-secondary: #8fa3b8;
+            --text-muted: #4a6178;
+            --border: rgba(0, 184, 255, 0.12);
+            --border-light: rgba(232, 237, 245, 0.06);
+            --font-display: 'Barlow Condensed', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4rem;
+            height: 72px;
+            background: rgba(7, 12, 24, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            transition: border-color 0.3s ease;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-logo svg {
+            height: 36px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-cta {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.55rem 1.4rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-cta:hover { background: var(--accent); color: var(--bg-primary); }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 4rem 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 184, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 184, 255, 0.035) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 80% 60% at 40% 50%, black 30%, transparent 100%);
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 15%;
+            left: -5%;
+            width: 55%;
+            height: 70%;
+            background: radial-gradient(ellipse, rgba(0, 184, 255, 0.07) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 920px;
+        }
+
+        .hero-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: fadeUp 0.5s ease both;
+            animation-delay: 0.1s;
+        }
+
+        .hero-label::before {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .hero-headline {
+            font-family: var(--font-display);
+            font-size: clamp(3.8rem, 8vw, 7.5rem);
+            font-weight: 800;
+            line-height: 0.93;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 2.25rem;
+            animation: fadeUp 0.6s ease both;
+            animation-delay: 0.2s;
+        }
+
+        .hero-headline em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin-bottom: 0.75rem;
+            font-weight: 300;
+            line-height: 1.75;
+            animation: fadeUp 0.6s ease both;
+            animation-delay: 0.35s;
+        }
+
+        .hero-supporting {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.12em;
+            margin-bottom: 3rem;
+            animation: fadeUp 0.6s ease both;
+            animation-delay: 0.45s;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--bg-primary);
+            background: var(--accent);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            animation: fadeUp 0.6s ease both;
+            animation-delay: 0.55s;
+        }
+
+        .btn-primary::after { content: '→'; font-size: 1rem; }
+        .btn-primary:hover { background: #33c5ff; transform: translateX(4px); }
+
+        .hero-stats {
+            display: flex;
+            gap: 3.5rem;
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border-light);
+            animation: fadeUp 0.6s ease both;
+            animation-delay: 0.7s;
+        }
+
+        .hero-stat-number {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+            display: block;
+        }
+
+        .hero-stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+            display: block;
+        }
+
+        /* ── SECTION COMMON ── */
+        section { padding: 6rem 4rem; }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 22px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .section-heading {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.05;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        /* ── ABOUT ── */
+        #about {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            margin-top: 3rem;
+            align-items: start;
+        }
+
+        .about-lead {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.3;
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .about-outcomes {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .about-outcomes li {
+            display: flex;
+            gap: 1.25rem;
+            padding: 1.4rem 1.4rem;
+            background: var(--bg-card);
+            border-left: 2px solid var(--accent);
+            transition: background 0.2s ease;
+        }
+
+        .about-outcomes li:hover { background: var(--bg-card-hover); }
+
+        .outcome-num {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--accent);
+            margin-top: 4px;
+            flex-shrink: 0;
+            letter-spacing: 0.05em;
+        }
+
+        .outcome-content strong {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .outcome-content span {
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .about-track-heading {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 1.75rem;
+        }
+
+        .track-items {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .track-item {
+            display: flex;
+            gap: 1.1rem;
+            padding: 1.1rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .track-item:last-child { border-bottom: none; }
+
+        .track-bullet {
+            color: var(--accent);
+            flex-shrink: 0;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            margin-top: 5px;
+        }
+
+        .track-item p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        .track-item strong { color: var(--text-primary); }
+
+        /* ── SERVICES ── */
+        #services { background: var(--bg-primary); }
+
+        .services-intro {
+            max-width: 500px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border-light);
+        }
+
+        .service-card {
+            background: var(--bg-secondary);
+            padding: 2.5rem;
+            transition: background 0.2s ease;
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: transparent;
+            transition: background 0.25s ease;
+        }
+
+        .service-card:hover { background: var(--bg-card-hover); }
+        .service-card:hover::before { background: var(--accent); }
+
+        .service-number {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            color: var(--text-muted);
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--text-primary);
+            margin-bottom: 0.45rem;
+            line-height: 1.15;
+        }
+
+        .service-subtitle {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-style: italic;
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .service-desc {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin-bottom: 1.75rem;
+        }
+
+        .service-outcome {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-light);
+            line-height: 1.6;
+        }
+
+        .service-outcome strong { color: var(--accent); }
+
+        /* ── TESTIMONIALS ── */
+        #testimonials {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--bg-primary);
+            padding: 2.5rem;
+            border: 1px solid var(--border-light);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\201C';
+            font-family: var(--font-display);
+            font-size: 5.5rem;
+            color: var(--accent-dim);
+            position: absolute;
+            top: 0.75rem;
+            left: 1.5rem;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .testimonial-quote {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.75rem;
+            padding-top: 0.75rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            border-top: 1px solid var(--border-light);
+            padding-top: 1.25rem;
+        }
+
+        .testimonial-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .testimonial-role {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            margin-top: 0.25rem;
+        }
+
+        /* ── CTA BAND ── */
+        #cta-band {
+            background: var(--accent);
+            padding: 5rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .cta-band-content h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 3rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--bg-primary);
+            line-height: 1.05;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-band-content p {
+            font-size: 0.88rem;
+            color: rgba(7, 12, 24, 0.6);
+        }
+
+        .btn-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--bg-primary);
+            padding: 1.1rem 2.25rem;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .btn-dark::after { content: '→'; font-size: 1rem; }
+        .btn-dark:hover { background: var(--bg-secondary); transform: translateX(4px); }
+
+        /* ── CONTACT ── */
+        #contact { background: var(--bg-primary); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            margin-top: 3rem;
+            align-items: start;
+        }
+
+        .contact-intro {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .contact-details { display: flex; flex-direction: column; gap: 1.1rem; }
+
+        .contact-item { display: flex; gap: 1.25rem; align-items: baseline; }
+
+        .contact-item-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            width: 90px;
+            flex-shrink: 0;
+        }
+
+        .contact-item-value {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+        .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+        .form-group label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            padding: 0.85rem 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+            width: 100%;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder { color: var(--text-muted); }
+
+        .form-group input:focus,
+        .form-group textarea:focus { border-color: var(--accent); }
+
+        .form-group textarea { resize: vertical; min-height: 120px; }
+
+        .btn-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--bg-primary);
+            background: var(--accent);
+            padding: 1rem 2rem;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit::after { content: '→'; font-size: 1rem; }
+        .btn-submit:hover { background: #33c5ff; }
+        .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-light);
+            padding: 2.25rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-brand {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .footer-brand span { color: var(--accent); }
+
+        .footer-tagline {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.14em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* ── CHAT WIDGET ── */
+        #chat-widget {
+            position: fixed;
+            bottom: 1.75rem;
+            right: 1.75rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.75rem;
+            font-family: var(--font-body);
+        }
+
+        /* Launcher button stack */
+        #widget-launchers {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+        }
+
+        #widget-launchers.hidden { display: none; }
+
+        #chat-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            background: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.75rem 1.25rem 0.75rem 1rem;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            box-shadow: 0 4px 24px rgba(0, 184, 255, 0.35);
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        #chat-toggle:hover { background: #33c5ff; transform: translateY(-1px); }
+        #chat-toggle svg { flex-shrink: 0; }
+
+        #proposal-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 0.65rem 1.25rem 0.65rem 1rem;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.2s;
+        }
+
+        #proposal-toggle:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+        #proposal-toggle svg { flex-shrink: 0; }
+
+        /* Shared panel shell */
+        #chat-panel,
+        #proposal-panel {
+            width: 360px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+            animation: chatSlideIn 0.2s ease;
+        }
+
+        #chat-panel { height: 480px; }
+        #proposal-panel { height: 520px; }
+
+        #chat-panel.hidden,
+        #proposal-panel.hidden { display: none; }
+
+        @keyframes chatSlideIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Q&A header */
+        #chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 1.1rem;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .chat-header-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .chat-header-brand span {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .chat-header-brand span em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
+        #chat-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.1rem;
+            line-height: 1;
+            padding: 0.2rem 0.4rem;
+            transition: color 0.15s;
+        }
+
+        #chat-close:hover { color: var(--text-primary); }
+
+        /* Proposal header — visually distinct: filled accent background */
+        #proposal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 1.1rem;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .proposal-header-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .proposal-header-brand span {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--bg-primary);
+        }
+
+        #proposal-close {
+            background: none;
+            border: none;
+            color: rgba(7, 12, 24, 0.55);
+            cursor: pointer;
+            font-size: 1.1rem;
+            line-height: 1;
+            padding: 0.2rem 0.4rem;
+            transition: color 0.15s;
+        }
+
+        #proposal-close:hover { color: var(--bg-primary); }
+
+        /* Progress bar */
+        #proposal-progress {
+            padding: 0.7rem 1.1rem 0.55rem;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .progress-track {
+            height: 3px;
+            background: var(--border-light);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 0.45rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .progress-label {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* Shared messages area */
+        #chat-messages,
+        #proposal-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            scroll-behavior: smooth;
+        }
+
+        #chat-messages::-webkit-scrollbar,
+        #proposal-messages::-webkit-scrollbar { width: 4px; }
+        #chat-messages::-webkit-scrollbar-track,
+        #proposal-messages::-webkit-scrollbar-track { background: transparent; }
+        #chat-messages::-webkit-scrollbar-thumb,
+        #proposal-messages::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 2px; }
+
+        .chat-msg {
+            max-width: 85%;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+
+        .chat-msg.user {
+            align-self: flex-end;
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .chat-msg.assistant {
+            align-self: flex-start;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-left: 2px solid var(--accent);
+        }
+
+        .chat-msg.error {
+            align-self: flex-start;
+            background: rgba(255, 80, 80, 0.1);
+            color: #ff6b6b;
+            border-left: 2px solid #ff6b6b;
+            font-size: 0.82rem;
+        }
+
+        /* Shared typing indicator */
+        .typing-indicator {
+            align-self: flex-start;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0.65rem 0.9rem;
+            background: var(--bg-card);
+            border-left: 2px solid var(--accent);
+            margin: 0 1rem;
+            flex-shrink: 0;
+        }
+
+        .typing-indicator.hidden { display: none; }
+
+        .typing-indicator span {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: typingBounce 1.2s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-5px); opacity: 1; }
+        }
+
+        /* Shared input area */
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .chat-input-field {
+            flex: 1;
+            background: var(--bg-primary);
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            padding: 0.85rem 1rem;
+            outline: none;
+        }
+
+        .chat-input-field::placeholder { color: var(--text-muted); }
+        .chat-input-field:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .chat-send-btn {
+            background: var(--accent);
+            border: none;
+            color: var(--bg-primary);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0 1.1rem;
+            transition: background 0.15s;
+            flex-shrink: 0;
+        }
+
+        .chat-send-btn:hover:not(:disabled) { background: #33c5ff; }
+        .chat-send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        @media (max-width: 480px) {
+            #chat-widget { bottom: 1rem; right: 1rem; left: 1rem; }
+            #chat-panel, #proposal-panel { width: 100%; }
+            #chat-panel { height: 420px; }
+            #proposal-panel { height: 460px; }
+            #chat-toggle, #proposal-toggle { width: 100%; justify-content: center; }
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 0 1.5rem; }
+            section { padding: 4.5rem 1.5rem; }
+            #hero { padding: 100px 1.5rem 4rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            #cta-band { flex-direction: column; align-items: flex-start; padding: 3rem 1.5rem; }
+            footer { flex-direction: column; gap: 0.75rem; align-items: flex-start; padding: 2rem 1.5rem; }
+            .hero-stats { flex-wrap: wrap; gap: 2rem; margin-top: 3.5rem; }
+            .nav-logo svg { height: 28px; }
+            .hero-label { font-size: 0.65rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+    <a href="#" class="nav-logo" aria-label="Sentinel Ops Advisory">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 80" aria-hidden="true">
+            <path d="M 4,40 C 16,14 64,14 76,40 C 64,66 16,66 4,40 Z"
+                  fill="none" stroke="#00b8ff" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="40" cy="40" r="12.5" fill="none" stroke="#00b8ff" stroke-width="2"/>
+            <circle cx="40" cy="40" r="5" fill="#00b8ff"/>
+            <line x1="40" y1="14" x2="40" y2="21" stroke="#00b8ff" stroke-width="1.5"/>
+            <line x1="40" y1="59" x2="40" y2="66" stroke="#00b8ff" stroke-width="1.5"/>
+            <line x1="90" y1="14" x2="90" y2="66" stroke="currentColor" stroke-width="0.75" opacity="0.25"/>
+            <text x="102" y="47"
+                font-family="'Barlow Condensed','Arial Narrow',Arial,sans-serif"
+                font-weight="800" font-size="33" letter-spacing="2.5" fill="currentColor">SENTINEL OPS</text>
+            <text x="103" y="64"
+                font-family="'IBM Plex Mono','Courier New',monospace"
+                font-weight="400" font-size="9" letter-spacing="5.5" fill="#00b8ff">ADVISORY</text>
+        </svg>
+    </a>
+    <a href="#contact" class="nav-cta">Book a Call</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+        <div class="hero-label">IT Advisory &amp; Cyber Security Consulting</div>
+        <h1 class="hero-headline">
+            Complex IT<br>
+            environments.<br>
+            <em>Clear outcomes.</em>
+        </h1>
+        <p class="hero-sub">Senior advisory for public sector and enterprise organisations dealing with infrastructure complexity, legacy risk, and delivery stall.</p>
+        <p class="hero-supporting">30+ years &nbsp;·&nbsp; Real environments &nbsp;·&nbsp; Decisions that hold up.</p>
+        <a href="#contact" class="btn-primary">Book a 30-Minute Call</a>
+        <div class="hero-stats">
+            <div>
+                <span class="hero-stat-number">30+</span>
+                <span class="hero-stat-label">Years in IT Operations</span>
+            </div>
+            <div>
+                <span class="hero-stat-number">5</span>
+                <span class="hero-stat-label">Advisory Disciplines</span>
+            </div>
+            <div>
+                <span class="hero-stat-number">Gov</span>
+                <span class="hero-stat-label">Public Sector Focus</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="section-label">About</div>
+    <h2 class="section-heading">Experience That Transfers<br>to Your Problem</h2>
+    <div class="about-grid">
+        <div>
+            <p class="about-lead">Most IT advisory firms send you someone who's read the framework.<br>I've run the operation.</p>
+            <ul class="about-outcomes">
+                <li>
+                    <span class="outcome-num">01</span>
+                    <div class="outcome-content">
+                        <strong>You get faster diagnosis.</strong>
+                        <span>30 years across public sector IT means I've seen the version of your problem before. I don't spend your budget on orientation.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="outcome-num">02</span>
+                    <div class="outcome-content">
+                        <strong>You get decisions that land.</strong>
+                        <span>I translate technical complexity into language that gets executive sign-off — without losing accuracy in the process.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="outcome-num">03</span>
+                    <div class="outcome-content">
+                        <strong>You get delivery momentum.</strong>
+                        <span>I know where projects stall — approvals, vendors, competing priorities — and how to push through without burning relationships.</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="outcome-num">04</span>
+                    <div class="outcome-content">
+                        <strong>You get security capability that's buildable.</strong>
+                        <span>Not just a framework recommendation. A practical path that works inside your governance constraints.</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <p class="about-track-heading">Track Record</p>
+            <div class="track-items">
+                <div class="track-item">
+                    <span class="track-bullet">▸</span>
+                    <p><strong>Navigated Y2K</strong> for a complex public sector environment — one of the highest-stakes IT coordination challenges of the era.</p>
+                </div>
+                <div class="track-item">
+                    <span class="track-bullet">▸</span>
+                    <p><strong>Led technology transitions</strong> from client-server through to cloud — not in hindsight, in real-time.</p>
+                </div>
+                <div class="track-item">
+                    <span class="track-bullet">▸</span>
+                    <p><strong>Managed infrastructure</strong> that others found too difficult to untangle. Legacy environments are a specialisation, not an edge case.</p>
+                </div>
+                <div class="track-item">
+                    <span class="track-bullet">▸</span>
+                    <p><strong>Delivered across 30+ years</strong> without losing sight of what the business actually needs — not just what the technology can do.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="section-label">Services</div>
+    <h2 class="section-heading">Where I Add Value</h2>
+    <p class="services-intro">Five disciplines. Each one built on real operational experience — not theory.</p>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-number">01 / 05</div>
+            <h3 class="service-title">IT Operations Advisory</h3>
+            <p class="service-subtitle">For organisations that need control, not just capability</p>
+            <p class="service-desc">Infrastructure, cloud, and digital workplace environments that are growing beyond easy management. I assess what you have, identify what's at risk, and build an operational model that holds.</p>
+            <p class="service-outcome"><strong>Outcome:</strong> Clarity on your environment. A plan that's executable.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-number">02 / 05</div>
+            <h3 class="service-title">Legacy Environment Remediation</h3>
+            <p class="service-subtitle">For environments that have become too complex to manage confidently</p>
+            <p class="service-desc">Undocumented. Inherited. Grown organically for 15 years. I've worked in these environments throughout my career. I know how to map them, risk-rank them, and build a path forward — no rip-and-replace required.</p>
+            <p class="service-outcome"><strong>Outcome:</strong> Risk reduced. Roadmap in place. Team no longer flying blind.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-number">03 / 05</div>
+            <h3 class="service-title">Technical-to-Executive Translation</h3>
+            <p class="service-subtitle">For decisions that keep stalling at the leadership level</p>
+            <p class="service-desc">When your technical team has the answer but the board doesn't understand the stakes — I bridge that gap. I write the briefs, frame the risk, and shape the conversation that gets the decision made.</p>
+            <p class="service-outcome"><strong>Outcome:</strong> Executive alignment. Decisions that move.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-number">04 / 05</div>
+            <h3 class="service-title">Delivery Programme Advisory</h3>
+            <p class="service-subtitle">For programmes stalling on vendor delays, approvals, or competing priorities</p>
+            <p class="service-desc">Vendor dependencies. Approval queues. Resource contention. These are the real reasons programmes miss milestones. I've managed all of them — and I know what levers to pull.</p>
+            <p class="service-outcome"><strong>Outcome:</strong> Programme momentum restored. Stakeholders re-engaged.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-number">05 / 05</div>
+            <h3 class="service-title">Cyber Security Advisory</h3>
+            <p class="service-subtitle">For organisations building security capability under governance constraints</p>
+            <p class="service-desc">Security uplift in the public sector isn't just technical — it's political, regulatory, and resource-constrained. I help teams build practical security capability that meets compliance requirements without stalling on complexity.</p>
+            <p class="service-outcome"><strong>Outcome:</strong> Security posture improved. Governance satisfied. Team capability built.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-heading">Results, In Their Words</h2>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <p class="testimonial-quote">Placeholder — specific outcome: time saved, project unblocked, executive decision secured.</p>
+            <div class="testimonial-author">
+                <div class="testimonial-name">[Name], [Title]</div>
+                <div class="testimonial-role">[Organisation]</div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-quote">Placeholder — quote about legacy environment complexity handled or technical risk resolved.</p>
+            <div class="testimonial-author">
+                <div class="testimonial-name">[Name], [Title]</div>
+                <div class="testimonial-role">[Organisation]</div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-quote">Placeholder — quote about communication quality or stakeholder confidence gained.</p>
+            <div class="testimonial-author">
+                <div class="testimonial-name">[Name], [Title]</div>
+                <div class="testimonial-role">[Organisation]</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA BAND -->
+<div id="cta-band">
+    <div class="cta-band-content">
+        <h2>If it's complex,<br>that's where I work best.</h2>
+        <p>No lengthy RFP process. Direct access. Outcomes agreed upfront.</p>
+    </div>
+    <a href="#contact" class="btn-dark">Book a 30-Minute Call</a>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="section-label">Contact</div>
+    <h2 class="section-heading">Let's Talk</h2>
+    <div class="contact-grid">
+        <div>
+            <p class="contact-intro">Tell me what you're dealing with. I'll tell you quickly whether I can help and how.</p>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <span class="contact-item-label">Email</span>
+                    <span class="contact-item-value">[your@email.com]</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-item-label">Phone</span>
+                    <span class="contact-item-value">[+XX XXX XXX XXX]</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-item-label">Location</span>
+                    <span class="contact-item-value">[City, Region]</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-item-label">Availability</span>
+                    <span class="contact-item-value">Taking enquiries for Q3 2026</span>
+                </div>
+            </div>
+        </div>
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+                <label for="org">Organisation</label>
+                <input type="text" id="org" name="organisation" placeholder="Your organisation">
+            </div>
+            <div class="form-group">
+                <label for="challenge">What's the challenge?</label>
+                <textarea id="challenge" name="challenge" placeholder="Brief description of what you're dealing with..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Send Enquiry</button>
+        </form>
+    </div>
+</section>
+
+<!-- WIDGETS -->
+<div id="chat-widget">
+
+    <!-- Q&A Chat Panel -->
+    <div id="chat-panel" class="hidden" role="dialog" aria-label="Chat with Sentinel Ops Advisory">
+        <div id="chat-header">
+            <div class="chat-header-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="24" height="24" aria-hidden="true">
+                    <path d="M 4,40 C 16,14 64,14 76,40 C 64,66 16,66 4,40 Z" fill="none" stroke="#00b8ff" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="40" cy="40" r="12" fill="none" stroke="#00b8ff" stroke-width="2.5"/>
+                    <circle cx="40" cy="40" r="5" fill="#00b8ff"/>
+                </svg>
+                <span><em>Sentinel</em> Ops Advisory</span>
+            </div>
+            <button id="chat-close" aria-label="Close chat">✕</button>
+        </div>
+        <div id="chat-messages"></div>
+        <div id="typing-indicator" class="typing-indicator hidden" aria-label="Typing">
+            <span></span><span></span><span></span>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" class="chat-input-field" placeholder="Ask me anything..." aria-label="Your message" maxlength="500"/>
+            <button id="chat-send" class="chat-send-btn" aria-label="Send message">→</button>
+        </div>
+    </div>
+
+    <!-- Proposal Intake Panel -->
+    <div id="proposal-panel" class="hidden" role="dialog" aria-label="Get a Proposal from Sentinel Ops Advisory">
+        <div id="proposal-header">
+            <div class="proposal-header-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#070c18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                    <polyline points="10 9 9 9 8 9"/>
+                </svg>
+                <span>Get a Proposal</span>
+            </div>
+            <button id="proposal-close" aria-label="Close proposal">✕</button>
+        </div>
+        <div id="proposal-progress">
+            <div class="progress-track">
+                <div class="progress-fill" id="proposal-fill"></div>
+            </div>
+            <span class="progress-label" id="proposal-step-label">Step 1 of 6</span>
+        </div>
+        <div id="proposal-messages"></div>
+        <div id="proposal-typing" class="typing-indicator hidden" aria-label="Typing">
+            <span></span><span></span><span></span>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="proposal-input" class="chat-input-field" placeholder="Your answer..." aria-label="Your answer" maxlength="500"/>
+            <button id="proposal-send" class="chat-send-btn" aria-label="Send">→</button>
+        </div>
+    </div>
+
+    <!-- Launcher buttons -->
+    <div id="widget-launchers">
+        <button id="chat-toggle" aria-label="Open chat">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="20" height="20" aria-hidden="true">
+                <path d="M 4,40 C 16,14 64,14 76,40 C 64,66 16,66 4,40 Z" fill="none" stroke="#070c18" stroke-width="3.5"/>
+                <circle cx="40" cy="40" r="12" fill="none" stroke="#070c18" stroke-width="3"/>
+                <circle cx="40" cy="40" r="5" fill="#070c18"/>
+            </svg>
+            Ask me anything
+        </button>
+        <button id="proposal-toggle" aria-label="Get a proposal">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Get Proposal
+        </button>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-brand"><span>Sentinel</span> Ops Advisory</div>
+    <div class="footer-tagline">IT Advisory &amp; Cyber Security Consulting</div>
+</footer>
+
+<script>
+    // Nav accent on scroll
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+        nav.style.borderBottomColor = window.scrollY > 60
+            ? 'rgba(0, 184, 255, 0.18)'
+            : 'rgba(232, 237, 245, 0.06)';
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(
+        '.service-card, .testimonial-card, .about-outcomes li, .track-item, .contact-item'
+    ).forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(14px)';
+        el.style.transition = `opacity 0.45s ease ${i * 0.05}s, transform 0.45s ease ${i * 0.05}s`;
+        observer.observe(el);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // ── WIDGET SHARED ──
+    const launchers = document.getElementById('widget-launchers');
+
+    function showLaunchers() { launchers.classList.remove('hidden'); }
+    function hideLaunchers() { launchers.classList.add('hidden'); }
+
+    // ── Q&A CHAT WIDGET ──
+    (function () {
+        const panel      = document.getElementById('chat-panel');
+        const toggle     = document.getElementById('chat-toggle');
+        const closeBtn   = document.getElementById('chat-close');
+        const messagesEl = document.getElementById('chat-messages');
+        const input      = document.getElementById('chat-input');
+        const sendBtn    = document.getElementById('chat-send');
+        const typing     = document.getElementById('typing-indicator');
+
+        let history = [];
+        let waiting = false;
+        let opened  = false;
+
+        function openPanel() {
+            hideLaunchers();
+            panel.classList.remove('hidden');
+            if (!opened) {
+                opened = true;
+                addMessage('assistant', "Hi — happy to help. Ask me about Sentinel Ops Advisory's services, experience, or approach. What would you like to know?");
+            }
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closePanel() {
+            panel.classList.add('hidden');
+            showLaunchers();
+        }
+
+        toggle.addEventListener('click', openPanel);
+        closeBtn.addEventListener('click', closePanel);
+
+        function addMessage(role, content) {
+            const div = document.createElement('div');
+            div.className = 'chat-msg ' + role;
+            div.textContent = content;
+            messagesEl.appendChild(div);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function setWaiting(on) {
+            waiting = on;
+            input.disabled = on;
+            sendBtn.disabled = on;
+            typing.classList.toggle('hidden', !on);
+            if (on) messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        async function send() {
+            const text = input.value.trim();
+            if (!text || waiting) return;
+
+            input.value = '';
+            addMessage('user', text);
+            history.push({ role: 'user', content: text });
+            setWaiting(true);
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ messages: history })
+                });
+                const data = await res.json();
+                if (!res.ok || data.error) {
+                    addMessage('error', data.error || 'Something went wrong. Please try again.');
+                } else {
+                    addMessage('assistant', data.reply);
+                    history.push({ role: 'assistant', content: data.reply });
+                }
+            } catch (err) {
+                addMessage('error', 'Could not connect. Check your connection and try again.');
+            } finally {
+                setWaiting(false);
+                input.focus();
+            }
+        }
+
+        sendBtn.addEventListener('click', send);
+        input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+    })();
+
+    // ── PROPOSAL INTAKE WIDGET ──
+    (function () {
+        const panel      = document.getElementById('proposal-panel');
+        const toggle     = document.getElementById('proposal-toggle');
+        const closeBtn   = document.getElementById('proposal-close');
+        const messagesEl = document.getElementById('proposal-messages');
+        const input      = document.getElementById('proposal-input');
+        const sendBtn    = document.getElementById('proposal-send');
+        const typing     = document.getElementById('proposal-typing');
+        const fill       = document.getElementById('proposal-fill');
+        const stepLabel  = document.getElementById('proposal-step-label');
+
+        let history = [];
+        let waiting = false;
+        let opened  = false;
+        let done    = false;
+
+        function setStep(n) {
+            fill.style.width = ((n / 6) * 100) + '%';
+            stepLabel.textContent = 'Step ' + n + ' of 6';
+        }
+
+        function openPanel() {
+            hideLaunchers();
+            panel.classList.remove('hidden');
+            if (!opened) {
+                opened = true;
+                autoStart();
+            }
+            setTimeout(() => { if (!done) input.focus(); }, 50);
+        }
+
+        function closePanel() {
+            panel.classList.add('hidden');
+            showLaunchers();
+        }
+
+        toggle.addEventListener('click', openPanel);
+        closeBtn.addEventListener('click', closePanel);
+
+        function addMessage(role, content) {
+            const div = document.createElement('div');
+            div.className = 'chat-msg ' + role;
+            div.textContent = content;
+            messagesEl.appendChild(div);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function setWaiting(on) {
+            waiting = on;
+            input.disabled = on || done;
+            sendBtn.disabled = on || done;
+            typing.classList.toggle('hidden', !on);
+            if (on) messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        async function callAPI() {
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: history })
+            });
+            const data = await res.json();
+            if (!res.ok || data.error) throw new Error(data.error || 'API error');
+            return data;
+        }
+
+        async function autoStart() {
+            history.push({ role: 'user', content: "I'd like to get a proposal." });
+            setWaiting(true);
+            try {
+                const data = await callAPI();
+                addMessage('assistant', data.reply);
+                history.push({ role: 'assistant', content: data.reply });
+                if (data.intake_step) setStep(data.intake_step);
+            } catch (err) {
+                addMessage('error', 'Could not connect. Please try again.');
+            } finally {
+                setWaiting(false);
+                if (!done) input.focus();
+            }
+        }
+
+        async function send() {
+            const text = input.value.trim();
+            if (!text || waiting || done) return;
+
+            input.value = '';
+            addMessage('user', text);
+            history.push({ role: 'user', content: text });
+            setWaiting(true);
+
+            try {
+                const data = await callAPI();
+                addMessage('assistant', data.reply);
+                history.push({ role: 'assistant', content: data.reply });
+
+                if (data.intake_step) setStep(data.intake_step);
+
+                if (data.intake_complete) {
+                    done = true;
+                    input.disabled = true;
+                    sendBtn.disabled = true;
+                    fill.style.width = '100%';
+                    stepLabel.textContent = 'Complete';
+                    fetch('/api/generate-proposal', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ intake_data: data.intake_data, conversation: history })
+                    }).catch(() => {});
+                }
+            } catch (err) {
+                addMessage('error', 'Could not connect. Check your connection and try again.');
+            } finally {
+                setWaiting(false);
+                if (!done) input.focus();
+            }
+        }
+
+        sendBtn.addEventListener('click', send);
+        input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+    })();
+
+    // Form submit
+    function handleSubmit(e) {
+        e.preventDefault();
+        const btn = e.target.querySelector('.btn-submit');
+        const original = btn.innerHTML;
+        btn.textContent = 'Enquiry Sent ✓';
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.innerHTML = original;
+            btn.disabled = false;
+            e.target.reset();
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
